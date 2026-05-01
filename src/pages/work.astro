@@ -1,0 +1,48 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import TalkToUsButton from '../components/TalkToUsButton.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionCTA from '../components/SectionCTA.astro';
+import Reveal from '../components/Reveal.astro';
+import { caseStudies } from '../data/site';
+---
+
+<MainLayout
+  title="Work | Samas Digital"
+  description="Explore case studies and premium creative work for D2C brands, creators, and founders across launch campaigns, UGC systems, and product growth assets."
+>
+  <Navbar />
+  <TalkToUsButton />
+  <PageHero
+    eyebrow="Work"
+    title="Selected Work for Growth-Focused Brands"
+    subtitle="A bento-style view of premium creative work across D2C launches, creator systems, and founder-led growth campaigns."
+    imageSrc="/images/case-1.svg"
+    dark={true}
+  />
+
+  <section class="py-16 px-6 bg-white text-black">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 auto-rows-[minmax(220px,auto)] gap-4">
+      {caseStudies.map((item, idx) => (
+        <Reveal class={idx === 0 ? 'lg:col-span-7 lg:row-span-2' : idx === 1 ? 'lg:col-span-5 lg:row-span-1' : 'lg:col-span-5 lg:row-span-1'}>
+          <a href={`/case-studies/${item.slug}`} class="group block h-full overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/10">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img src={item.imageSrc} alt={`${item.title} case study preview`} class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.05]" loading="lazy" decoding="async" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" aria-hidden="true"></div>
+              <div class="absolute inset-x-0 bottom-0 p-5">
+                <h2 class={`${idx === 0 ? 'text-2xl' : 'text-xl'} font-bold tracking-tight text-white`}>{item.title}</h2>
+                <p class="mt-2 text-sm text-white/75">{item.subtitle}</p>
+              </div>
+            </div>
+          </a>
+        </Reveal>
+      ))}
+    </div>
+  </section>
+
+  <SectionCTA title="Want work like this for your brand?" body="We build premium creative systems that make launches, campaigns, and content output feel sharper and more conversion-ready." />
+  <Footer />
+</MainLayout>
+

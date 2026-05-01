@@ -1,0 +1,135 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import TalkToUsButton from '../../components/TalkToUsButton.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionCTA from '../../components/SectionCTA.astro';
+import SimpleFAQ from '../../components/SimpleFAQ.astro';
+import Reveal from '../../components/Reveal.astro';
+import { services } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+---
+
+<MainLayout title={service.seoTitle} description={service.seoDescription}>
+  <Navbar />
+  <TalkToUsButton />
+
+  <PageHero
+    eyebrow={service.tag}
+    title={service.title}
+    subtitle={service.subtitle}
+    imageSrc={service.imageSrc}
+    dark={true}
+  />
+
+  <section class="py-16 px-6 bg-white text-black">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+      <Reveal>
+        <div class="aspect-[4/3] overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
+          {service.videoSrc ? (
+            <video class="w-full h-full object-cover rounded-2xl" autoPlay muted loop playsinline preload="none" poster={service.imageSrc}>
+              <source src={service.videoSrc} type="video/mp4" />
+            </video>
+          ) : (
+            <img src={service.imageSrc} alt={`${service.title} service visual`} class="w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+          )}
+        </div>
+      </Reveal>
+
+      <div class="space-y-5">
+        <Reveal>
+          <div class="rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
+            <p class="text-sm font-semibold text-black/50 uppercase tracking-[0.14em]">What is this service</p>
+            <p class="mt-3 text-base leading-relaxed text-black/70">{service.whatIsThis}</p>
+          </div>
+        </Reveal>
+        <Reveal>
+          <div class="rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
+            <h2 class="text-2xl font-bold tracking-tight">{service.benefitTitle}</h2>
+            <div class="mt-4 space-y-3">
+              {service.howItHelps.map((point) => (
+                <div class="rounded-xl bg-black/[0.03] px-4 py-3 text-sm leading-relaxed text-black/70">{point}</div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-6 bg-black text-white">
+    <div class="max-w-6xl mx-auto">
+      <Reveal>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">How it helps your business</h2>
+        <p class="mt-3 text-white/70 max-w-2xl">
+          This service is designed for D2C brands, creators, and founders who need more premium creative without slowing down growth momentum.
+        </p>
+      </Reveal>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+        {service.howItHelps.map((point) => (
+          <Reveal>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <p class="text-sm leading-relaxed text-white/78">{point}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-6 bg-white text-black">
+    <div class="max-w-6xl mx-auto">
+      <Reveal>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Process</h2>
+      </Reveal>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {service.process.map((step, idx) => (
+          <Reveal>
+            <div class="rounded-2xl border border-black/10 bg-white p-5 shadow-sm">
+              <p class="text-xs font-semibold tracking-[0.14em] uppercase text-black/45">Step {idx + 1}</p>
+              <h3 class="mt-2 text-lg font-semibold tracking-tight">{step.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-black/65">{step.body}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-6 bg-black text-white">
+    <div class="max-w-6xl mx-auto">
+      <Reveal>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Example Visuals</h2>
+      </Reveal>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {service.examples.map((example) => (
+          <Reveal>
+            <div class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+              <div class="aspect-[4/3] overflow-hidden rounded-2xl">
+                <img src={example.imageSrc} alt={`${service.title} example visual: ${example.title}`} class="w-full h-full object-cover rounded-2xl transition-transform duration-500 hover:scale-[1.05]" loading="lazy" decoding="async" />
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-semibold tracking-tight">{example.title}</h3>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SimpleFAQ items={service.faq} />
+  <SectionCTA title={`Need ${service.shortTitle} for your brand?`} body="We design premium creative systems for D2C brands, creator-led businesses, and founders who want stronger content and clearer conversion paths." primaryHref="/contact" secondaryHref="/work" />
+  <Footer />
+</MainLayout>
+

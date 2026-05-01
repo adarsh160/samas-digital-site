@@ -1,0 +1,47 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import TalkToUsButton from '../../components/TalkToUsButton.astro';
+import PageHero from '../../components/PageHero.astro';
+import Reveal from '../../components/Reveal.astro';
+import SectionCTA from '../../components/SectionCTA.astro';
+import { blogPosts } from '../../data/site';
+---
+
+<MainLayout
+  title="Blog | Samas Digital"
+  description="SEO-focused content from Samas Digital covering UGC ads, AI product photography, content repurposing, and premium creative systems for D2C brands, creators, and founders."
+>
+  <Navbar />
+  <TalkToUsButton />
+  <PageHero
+    eyebrow="Blog"
+    title="Guides, Strategy, and Creative Insights"
+    subtitle="SEO-focused articles about UGC ads, AI product photography, content repurposing, and premium growth creative."
+    imageSrc="/images/blog-1.svg"
+    dark={true}
+  />
+
+  <section class="py-16 px-6 bg-white text-black">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+      {blogPosts.map((post) => (
+        <Reveal>
+          <a href={`/blog/${post.slug}`} class="group block overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/10">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src={post.imageSrc} alt={`${post.title} blog cover image`} class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.05]" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-5">
+              <h2 class="text-xl font-bold tracking-tight">{post.title}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-black/65">{post.excerpt}</p>
+            </div>
+          </a>
+        </Reveal>
+      ))}
+    </div>
+  </section>
+
+  <SectionCTA title="Need help applying this strategy?" body="We turn the same ideas from these articles into premium creative systems for real brands, creators, and founders." />
+  <Footer />
+</MainLayout>
+

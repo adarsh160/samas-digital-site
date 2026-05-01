@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1100" viewBox="0 0 1800 1100">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06b6d4" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#a78bfa" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0.75"/>
+    </linearGradient>
+
+    <radialGradient id="glow1" cx="30%" cy="20%" r="55%">
+      <stop offset="0" stop-color="#06b6d4" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="80%" cy="30%" r="55%">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow3" cx="45%" cy="90%" r="60%">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="blur50" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+
+    <filter id="grain" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="27" result="noise"/>
+      <feColorMatrix type="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 0.18 0" />
+    </filter>
+
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1800" height="1100" fill="black"/>
+  <rect width="1800" height="1100" fill="url(#bg)" opacity="0.92"/>
+
+  <g filter="url(#blur50)" opacity="0.95">
+    <circle cx="260" cy="250" r="168" fill="url(#glow1)"/>
+    <circle cx="1180" cy="304" r="110" fill="url(#glow2)"/>
+    <circle cx="828" cy="720" r="198" fill="url(#glow3)"/>
+  </g>
+
+  <!-- Subtle “bokeh streaks” -->
+  <g opacity="0.4">
+    <path d="M 1 858 C 360 605, 1170 1045, 1880 682"
+      stroke="#a78bfa" stroke-width="18" stroke-linecap="round" filter="url(#blur50)"/>
+  </g>
+
+  <!-- Film grain -->
+  <rect width="1800" height="1100" filter="url(#grain)" opacity="0.7"/>
+
+  <!-- Glass overlay for agency feel -->
+  <rect x="0" y="0" width="1800" height="1100" fill="url(#glass)"/>
+
+  <!-- Small label (kept faint so it doesn’t look like a template) -->
+  <g opacity="0.22">
+    <text x="108" y="1012"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial"
+      font-size="46" font-weight="800" fill="#ffffff">Free Call</text>
+    <text x="108" y="1078"
+      font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial"
+      font-size="22" font-weight="600" fill="#ffffff">15-minute plan</text>
+  </g>
+</svg>

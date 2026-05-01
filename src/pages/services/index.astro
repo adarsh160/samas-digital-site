@@ -1,0 +1,63 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import TalkToUsButton from '../../components/TalkToUsButton.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionCTA from '../../components/SectionCTA.astro';
+import Reveal from '../../components/Reveal.astro';
+import { services } from '../../data/site';
+---
+
+<MainLayout
+  title="Services | Samas Digital"
+  description="Premium AI content services for D2C brands, creators, and founders: UGC video ads, AI product photography, pitch deck design, product videos, thumbnail design, and content repurposing."
+>
+  <Navbar />
+  <TalkToUsButton />
+  <PageHero
+    eyebrow="Services"
+    title="Creative Services Built for D2C, Creators, and Founders"
+    subtitle="Explore the premium content services that help growth-focused teams ship stronger visuals, better campaigns, and more conversion-ready creative."
+    imageSrc="/images/hero-bg.svg"
+    dark={true}
+  />
+
+  <section class="py-16 px-6 bg-white text-black">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:grid-rows-3 gap-4">
+        {services.map((service, idx) => (
+          <Reveal class={service.grid}>
+            <a
+              href={`/services/${service.slug}`}
+              class="group block h-full overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/10"
+            >
+              <div class="relative aspect-[4/3]">
+                <img
+                  src={service.imageSrc}
+                  alt={`${service.title} preview`}
+                  class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.05]"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent" aria-hidden="true"></div>
+                <div class="absolute inset-x-0 bottom-0 p-5">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-white">{service.tag}</span>
+                    <span class="text-xs font-semibold text-white/70">{service.price}</span>
+                  </div>
+                  <h2 class={`${idx === 0 ? 'text-2xl' : 'text-xl'} mt-3 font-bold tracking-tight text-white`}>{service.title}</h2>
+                  <p class="mt-2 text-sm leading-relaxed text-white/75">{service.description}</p>
+                </div>
+              </div>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SectionCTA />
+  <Footer />
+</MainLayout>
+

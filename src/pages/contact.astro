@@ -1,0 +1,78 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import TalkToUsButton from '../components/TalkToUsButton.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionCTA from '../components/SectionCTA.astro';
+import Reveal from '../components/Reveal.astro';
+---
+
+<MainLayout
+  title="Contact | Samas Digital"
+  description="Contact Samas Digital to discuss UGC ads, AI product photography, pitch decks, product videos, thumbnails, and content systems for D2C brands, creators, and founders."
+>
+  <Navbar />
+  <TalkToUsButton />
+  <PageHero
+    eyebrow="Contact"
+    title="Book a Call or Start the Conversation"
+    subtitle="Tell us what you are building, what channels matter most, and where your current creative is falling short."
+    imageSrc="/images/book-1.svg"
+    dark={true}
+  />
+
+  <section class="py-16 px-6 bg-white text-black">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <Reveal>
+        <div class="rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
+          <h2 class="text-2xl font-bold tracking-tight">Contact Form</h2>
+          <form class="mt-6 space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-black/70 mb-2" for="name">Name</label>
+              <input id="name" type="text" class="w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-black/20" placeholder="Your name" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-black/70 mb-2" for="email">Email</label>
+              <input id="email" type="email" class="w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-black/20" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-black/70 mb-2" for="message">Project details</label>
+              <textarea id="message" rows="5" class="w-full rounded-xl border border-black/10 bg-white px-4 py-3 outline-none focus:border-black/20" placeholder="Tell us about your brand, audience, and goals"></textarea>
+            </div>
+            <button type="button" class="inline-flex rounded-xl bg-black px-6 py-3 font-semibold text-white transition hover:bg-black/90">Send Inquiry</button>
+          </form>
+        </div>
+      </Reveal>
+
+      <div class="space-y-6">
+        <Reveal>
+          <div class="rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
+            <h2 class="text-2xl font-bold tracking-tight">Direct Contact</h2>
+            <p class="mt-4 text-sm leading-relaxed text-black/65">Email: hello@samasdigital.com</p>
+            <p class="mt-2 text-sm leading-relaxed text-black/65">Phone: +1 (000) 000-0000</p>
+            <p class="mt-4 text-sm leading-relaxed text-black/65">Best fit for D2C brands, creator-led businesses, and founders who want premium creative execution.</p>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <div class="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm">
+            <div class="aspect-[4/3] overflow-hidden">
+              <img src="/images/about-1.svg" alt="Calendly scheduling placeholder" class="w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold tracking-tight">Calendly Embed Placeholder</h3>
+              <p class="mt-2 text-sm leading-relaxed text-black/65">
+                Replace this block with your scheduling embed when ready. For now it acts as a clean premium placeholder in the contact layout.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+
+  <SectionCTA title="Prefer to start with examples?" body="See the kind of launch systems, UGC frameworks, and product visuals we build for modern brands." primaryHref="/work" primaryLabel="View Work" secondaryHref="/services" secondaryLabel="Explore Services" />
+  <Footer />
+</MainLayout>
+

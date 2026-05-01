@@ -1,0 +1,203 @@
+<nav
+  data-navbar
+  class="sticky top-0 z-50 bg-black/80 backdrop-blur border-b border-white/5 transition-shadow duration-300"
+>
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="text-base sm:text-lg font-semibold tracking-tight">
+      Samas Digital
+    </a>
+
+    <!-- Desktop/tablet nav -->
+    <div class="hidden lg:flex items-center gap-6 lg:gap-8">
+      <a href="/" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-300">Home</a>
+      <a href="/services" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-300">Services</a>
+      <a href="/work" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-300">Work</a>
+      <a href="/about" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-300">About</a>
+      <a href="/contact" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-300">Contact</a>
+    </div>
+
+    <!-- Tablet nav: visible, slightly tighter -->
+    <div class="hidden md:flex lg:hidden items-center gap-4">
+      <a href="/" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-300">Home</a>
+      <a href="/services" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-300">Services</a>
+      <a href="/work" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-300">Work</a>
+      <a href="/about" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-300">About</a>
+      <a href="/contact" class="text-sm font-medium text-white/70 hover:text-white transition-colors duration-300">Contact</a>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-3">
+      <!-- CTA on tablet+ -->
+      <a
+        href="/contact"
+        class="hidden md:inline-flex items-center justify-center rounded-xl bg-white text-black px-5 py-2.5 text-sm font-semibold hover:bg-white/90 transition shadow-sm shadow-white/10"
+      >
+        Book Call
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button
+        type="button"
+        class="md:hidden inline-flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 w-11 h-11 transition-colors duration-300"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        data-mobile-hamburger
+      >
+        <span class="sr-only">Menu</span>
+        <span class="relative block w-6 h-5">
+          <span class="absolute left-0 top-0 h-0.5 w-6 bg-white rounded transition-transform duration-300" data-h-line-top></span>
+          <span class="absolute left-0 top-2 h-0.5 w-6 bg-white rounded transition-opacity duration-300" data-h-line-mid></span>
+          <span class="absolute left-0 top-4 h-0.5 w-6 bg-white rounded transition-transform duration-300" data-h-line-bottom></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    data-mobile-root
+    class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    <div
+      data-mobile-panel
+      class="ml-auto h-full w-[88%] max-w-sm bg-black border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300"
+    >
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/5">
+        <a href="/" class="font-semibold tracking-tight">Samas Digital</a>
+        <button
+          type="button"
+          class="inline-flex items-center justify-center rounded-xl w-11 h-11 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors duration-300"
+          aria-label="Close navigation menu"
+          data-mobile-close
+        >
+          <span aria-hidden="true" class="text-white text-lg leading-none font-bold">×</span>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <nav class="flex flex-col gap-4">
+          {[
+            { label: 'Home', href: '/' },
+            { label: 'Services', href: '/services' },
+            { label: 'Work', href: '/work' },
+            { label: 'About', href: '/about' },
+            { label: 'Contact', href: '/contact' },
+          ].map((item, idx) => (
+            <a
+              href={item.href}
+              class="mobile-item opacity-0 translate-x-3 transition-all duration-300 ease-out text-base font-medium text-white/80 hover:text-white"
+              style={`transition-delay:${idx * 60}ms`}
+              data-mobile-item
+            >
+              {item.label}
+            </a>
+          ))}
+
+          <a
+            href="/contact"
+            class="mobile-item opacity-0 translate-x-3 transition-all duration-300 ease-out inline-flex items-center justify-center rounded-xl bg-white text-black px-5 py-3 text-sm font-semibold hover:bg-white/90 mt-2"
+            style="transition-delay: 260ms"
+            data-mobile-item
+          >
+            Book Call
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    [data-h-line-top],
+    [data-h-line-bottom] {
+      transform-origin: center;
+    }
+
+    [data-mobile-hamburger].is-open [data-h-line-mid] {
+      opacity: 0;
+    }
+
+    [data-mobile-hamburger].is-open [data-h-line-top] {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    [data-mobile-hamburger].is-open [data-h-line-bottom] {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Open state for mobile panel+overlay */
+    [data-mobile-root][data-open="true"] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    [data-mobile-root][data-open="true"] [data-mobile-panel] {
+      transform: translateX(0);
+    }
+
+    [data-mobile-root][data-open="true"] [data-mobile-item] {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  </style>
+
+  <script>
+    (() => {
+      const nav = document.querySelector('[data-navbar]');
+      const mobileRoot = document.querySelector('[data-mobile-root]');
+      const mobilePanel = document.querySelector('[data-mobile-panel]');
+      const hamburger = document.querySelector('[data-mobile-hamburger]');
+      const closeBtn = document.querySelector('[data-mobile-close]');
+      const items = Array.from(document.querySelectorAll('[data-mobile-item]'));
+
+      if (!mobileRoot || !mobilePanel || !hamburger) return;
+
+      let open = false;
+
+      const setOpen = (next) => {
+        open = next;
+        hamburger.classList.toggle('is-open', open);
+        hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mobileRoot.setAttribute('data-open', open ? 'true' : 'false');
+      };
+
+      const openMenu = () => setOpen(true);
+      const closeMenu = () => setOpen(false);
+
+      hamburger.addEventListener('click', openMenu);
+      closeBtn?.addEventListener('click', closeMenu);
+
+      // Close when clicking outside the panel.
+      mobileRoot.addEventListener('click', (e) => {
+        if (e.target === mobileRoot) closeMenu();
+      });
+
+      // Prevent accidental close when clicking inside the panel.
+      mobilePanel.addEventListener('click', (e) => e.stopPropagation());
+
+      // Close on link click.
+      items.forEach((item) => item.addEventListener('click', closeMenu));
+
+      // Close on Escape.
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && open) closeMenu();
+      });
+
+      // Sticky shadow / blur on scroll.
+      const onScroll = () => {
+        if (!nav) return;
+        if (window.scrollY > 10) {
+          nav.classList.add('shadow-md', 'shadow-black/30');
+        } else {
+          nav.classList.remove('shadow-md', 'shadow-black/30');
+        }
+      };
+
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // Initial state.
+      setOpen(false);
+    })();
+  </script>
+</nav>

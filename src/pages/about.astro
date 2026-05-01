@@ -1,0 +1,94 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import TalkToUsButton from '../components/TalkToUsButton.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionCTA from '../components/SectionCTA.astro';
+import Reveal from '../components/Reveal.astro';
+---
+
+<MainLayout
+  title="About | Samas Digital"
+  description="Learn about Samas Digital, a premium AI content agency for D2C brands, creators, and founders building sharper visual systems and growth-ready creative."
+>
+  <Navbar />
+  <TalkToUsButton />
+  <PageHero
+    eyebrow="About"
+    title="A Premium AI Content Studio Built for Modern Growth"
+    subtitle="We help D2C brands, creators, and founders ship better visuals, stronger campaigns, and more repeatable content systems."
+    imageSrc="/images/about-1.svg"
+    dark={true}
+  />
+
+  <section class="py-16 px-6 bg-white text-black">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+      <Reveal>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="col-span-2 aspect-[4/3] overflow-hidden rounded-2xl"><img src="/images/about-1.svg" alt="Samas Digital studio visual" class="w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" /></div>
+          <div class="aspect-square overflow-hidden rounded-2xl"><img src="/images/about-2.svg" alt="Studio workspace visual" class="w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" /></div>
+          <div class="aspect-square overflow-hidden rounded-2xl"><img src="/images/about-3.svg" alt="Creative team visual" class="w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" /></div>
+        </div>
+      </Reveal>
+
+      <div class="space-y-6">
+        <Reveal>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Our story</h2>
+          <p class="mt-4 text-base leading-relaxed text-black/68">
+            Samas Digital was built to close the gap between premium design and performance creative. Too much marketing content feels either overproduced and disconnected from performance, or native enough to blend in but too generic to build trust. We work in the middle, where clarity, polish, and conversion can coexist.
+          </p>
+          <p class="mt-4 text-base leading-relaxed text-black/68">
+            We partner with D2C brands, creators, and founders who need better creative systems, not just one more random asset.
+          </p>
+        </Reveal>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {[
+            { title: 'Premium execution', body: 'Sharper visuals and better hierarchy.' },
+            { title: 'Growth mindset', body: 'Creative built to support conversion.' },
+            { title: 'Repeatable systems', body: 'Processes that scale output cleanly.' },
+          ].map((item) => (
+            <Reveal>
+              <div class="rounded-2xl border border-black/10 bg-white p-5 shadow-sm">
+                <h3 class="font-semibold tracking-tight">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-black/62">{item.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 px-6 bg-black text-white">
+    <div class="max-w-6xl mx-auto">
+      <Reveal>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">Team</h2>
+      </Reveal>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {[
+          { name: 'Creative Direction', image: '/images/about-2.svg' },
+          { name: 'Performance Design', image: '/images/about-3.svg' },
+          { name: 'Production Systems', image: '/images/about-4.svg' },
+        ].map((member) => (
+          <Reveal>
+            <div class="overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img src={member.image} alt={`${member.name} team visual`} class="w-full h-full object-cover rounded-2xl" loading="lazy" decoding="async" />
+              </div>
+              <div class="p-5">
+                <h3 class="text-lg font-semibold tracking-tight">{member.name}</h3>
+                <p class="mt-2 text-sm text-white/65">Placeholder profile for the premium studio team section.</p>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <SectionCTA title="Want to work with the studio?" body="If you need a premium AI content partner for launches, creative systems, or growth campaigns, let’s talk." />
+  <Footer />
+</MainLayout>
+

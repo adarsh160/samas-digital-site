@@ -1,0 +1,83 @@
+---
+import Reveal from './Reveal.astro';
+---
+
+<section class="py-16 px-6 bg-black text-white">
+  <div class="max-w-6xl mx-auto">
+    <Reveal class="text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+        Case Studies With Measurable Lift
+      </h2>
+      <p class="mt-3 text-base sm:text-lg text-white/70 max-w-2xl mx-auto">
+        Hover for impact metrics. These are placeholder numbers you can replace later.
+      </p>
+    </Reveal>
+
+    <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+      {[
+        {
+          slug: 'd2c-launch',
+          title: 'D2C Launch Sprint',
+          description: 'From zero to consistent conversion-focused creative across video + PDP visuals.',
+          metrics: ['ROAS +38%', 'CPA -24%', 'CTR 2.1x'],
+          imageSrc: '/images/case-1.svg',
+        },
+        {
+          slug: 'ugc-system',
+          title: 'UGC Content System',
+          description: 'A repeatable creator pipeline that produced weekly assets without quality drop.',
+          metrics: ['Revenue +62%', 'Hook Rate +29%', 'CAC -17%'],
+          imageSrc: '/images/case-2.svg',
+        },
+      ].map((cs, idx) => (
+        <Reveal>
+          <a
+            href={`/case-studies/${cs.slug}`}
+            class="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-black/30"
+          >
+            <!-- Image full-bleed -->
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <img
+                src={cs.imageSrc}
+                alt=""
+                aria-hidden="true"
+                class="w-full h-full object-cover rounded-2xl transition-transform duration-500 group-hover:scale-[1.05]"
+                loading="lazy"
+                decoding="async"
+              />
+
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100"
+                aria-hidden="true"
+              />
+            </div>
+
+            <!-- Content -->
+            <div class="p-5">
+              <h3 class="text-2xl font-bold tracking-tight">{cs.title}</h3>
+              <p class="mt-2 text-white/70 leading-relaxed">{cs.description}</p>
+            </div>
+
+            <!-- Metrics hover overlay -->
+            <div
+              class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/60"
+              aria-hidden="true"
+            />
+            <div
+              class="absolute inset-x-0 bottom-5 px-5 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0"
+            >
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {cs.metrics.map((m) => (
+                  <div class="rounded-2xl bg-white/10 border border-white/15 p-3 backdrop-blur-sm">
+                    <p class="text-sm font-semibold text-white">{m}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </a>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+

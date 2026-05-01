@@ -1,0 +1,52 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import TalkToUsButton from '../../components/TalkToUsButton.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionCTA from '../../components/SectionCTA.astro';
+import Reveal from '../../components/Reveal.astro';
+import { blogPosts } from '../../data/site';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<MainLayout title={post.seoTitle} description={post.seoDescription}>
+  <Navbar />
+  <TalkToUsButton />
+  <PageHero eyebrow="Blog" title={post.title} subtitle={post.excerpt} imageSrc={post.imageSrc} dark={true} />
+
+  <article class="py-16 px-6 bg-white text-black">
+    <div class="max-w-4xl mx-auto space-y-10">
+      {post.sections.map((section) => (
+        <Reveal>
+          <section class="rounded-2xl border border-black/10 bg-white p-6 shadow-sm">
+            <h2 class="text-3xl font-bold tracking-tight">{section.heading}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p class="mt-4 text-base leading-relaxed text-black/68">{paragraph}</p>
+            ))}
+            {section.subheading && <h3 class="mt-6 text-xl font-semibold tracking-tight">{section.subheading}</h3>}
+            {section.bullets && (
+              <ul class="mt-4 space-y-3">
+                {section.bullets.map((bullet) => (
+                  <li class="rounded-xl bg-black/[0.03] px-4 py-3 text-sm leading-relaxed text-black/66">{bullet}</li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </Reveal>
+      ))}
+    </div>
+  </article>
+
+  <SectionCTA title="Need this strategy executed well?" body="We help D2C brands, creators, and founders turn content strategy into premium visual systems and conversion-ready creative." primaryHref="/contact" secondaryHref="/services" secondaryLabel="Explore Services" />
+  <Footer />
+</MainLayout>
+

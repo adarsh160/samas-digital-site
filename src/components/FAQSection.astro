@@ -1,0 +1,139 @@
+---
+import Reveal from './Reveal.astro';
+---
+
+<section class="relative py-16 px-6 bg-white text-black overflow-hidden" data-faq-root>
+  <img
+    src="/images/faq-1.svg"
+    alt=""
+    aria-hidden="true"
+    class="absolute inset-0 w-full h-full object-cover opacity-5 blur-[2px] pointer-events-none rounded-2xl"
+    data-parallax-img
+    data-speed="0.01"
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="max-w-6xl mx-auto">
+    <Reveal>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-center">
+        FAQ
+      </h2>
+      <p class="mt-3 text-base sm:text-lg text-black/65 max-w-2xl mx-auto text-center">
+        Quick answers to common questions. If you want specifics, use the “Talk to Us” button.
+      </p>
+    </Reveal>
+
+    <div class="mt-12 space-y-4">
+      {[
+        {
+          q: 'What kinds of deliverables do you create?',
+          a: 'We build performance-focused creative across UGC-style short videos, product photography/visuals, pitch decks, thumbnails, and content systems for D2C and creator-led teams.',
+        },
+        {
+          q: 'How fast can we launch new creative?',
+          a: 'Typical sprints start quickly after the brief. We’ll define an output cadence (weekly or bi-weekly) and iterate based on early performance signals.',
+        },
+        {
+          q: 'Do you work with existing brand guidelines?',
+          a: 'Yes. We adapt our process to your brand system, then extend it with a repeatable creative framework so future assets stay consistent.',
+        },
+        {
+          q: 'Can you help us scale production without losing quality?',
+          a: 'That’s the goal. We design a content workflow that produces more variations with the same premium look, using a structured approach to hooks, visuals, and layouts.',
+        },
+      ].map((item, idx) => {
+        const id = `faq-panel-${idx}`;
+        return (
+          <Reveal class="block">
+            <div class="rounded-2xl border border-black/10 bg-white">
+              <button
+                class="faq-trigger w-full px-5 sm:px-7 py-5 text-left flex items-center justify-between gap-4"
+                aria-expanded="false"
+                aria-controls={id}
+                data-faq-trigger
+              >
+                <span class="font-semibold text-black/90">{item.q}</span>
+                <span
+                  class="flex h-9 w-9 items-center justify-center rounded-xl border border-black/10 bg-black/0 transition-transform duration-300"
+                  data-faq-icon
+                  aria-hidden="true"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </button>
+
+              <div
+                id={id}
+                class="faq-panel overflow-hidden max-h-0 opacity-0 transition-[max-height,opacity] duration-500"
+                role="region"
+                aria-label={item.q}
+                data-faq-panel
+              >
+                <div class="px-5 sm:px-7 pb-6 pt-0 text-black/70 leading-relaxed">
+                  {item.a}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        );
+      })}
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector('[data-faq-root]');
+      if (!root) return;
+
+      const triggers = root.querySelectorAll('[data-faq-trigger]');
+      const panels = root.querySelectorAll('[data-faq-panel]');
+      if (!triggers.length || !panels.length) return;
+
+      const setPanel = (trigger, panel, open) => {
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        const icon = trigger.querySelector('[data-faq-icon]');
+        if (icon) icon.style.transform = open ? 'rotate(45deg)' : 'rotate(0deg)';
+
+        if (open) {
+          panel.style.maxHeight = `${panel.scrollHeight}px`;
+          panel.style.opacity = '1';
+        } else {
+          panel.style.maxHeight = '0px';
+          panel.style.opacity = '0';
+        }
+      };
+
+      const pairs = Array.from(triggers).map((trigger) => {
+        const id = trigger.getAttribute('aria-controls');
+        const panel = id ? document.getElementById(id) : null;
+        return { trigger, panel };
+      });
+
+      pairs.forEach(({ trigger, panel }) => {
+        if (!panel) return;
+        trigger.addEventListener('click', () => {
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+          setPanel(trigger, panel, !isOpen);
+        });
+      });
+
+      // If a panel is open, keep its height correct on resize.
+      const syncOpenHeights = () => {
+        pairs.forEach(({ trigger, panel }) => {
+          if (!panel) return;
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+          if (isOpen) {
+            panel.style.maxHeight = `${panel.scrollHeight}px`;
+            panel.style.opacity = '1';
+          }
+        });
+      };
+
+      window.addEventListener('resize', syncOpenHeights, { passive: true });
+    })();
+  </script>
+</section>
+

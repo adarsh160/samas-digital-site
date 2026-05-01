@@ -1,0 +1,24 @@
+---
+import Reveal from './Reveal.astro';
+const { items = [] } = Astro.props;
+---
+
+<section class="py-16 px-6 bg-white text-black">
+  <div class="max-w-6xl mx-auto">
+    <Reveal>
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">FAQ</h2>
+    </Reveal>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+      {items.map((item) => (
+        <Reveal>
+          <div class="rounded-2xl border border-black/10 bg-white p-5 shadow-sm">
+            <h3 class="text-lg font-semibold tracking-tight">{item.question}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-black/65">{item.answer}</p>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  </div>
+</section>
+

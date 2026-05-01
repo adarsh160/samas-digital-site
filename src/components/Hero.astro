@@ -1,0 +1,121 @@
+---
+import Reveal from './Reveal.astro';
+---
+
+<section id="home" class="relative overflow-hidden bg-black text-white">
+  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+    <div class="absolute inset-0" data-ambient-gradient style="transform: translate3d(0,0,0);"></div>
+
+    <img
+      src="/images/hero-bg.svg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 w-full h-full object-cover opacity-10 blur-[1px] mix-blend-screen rounded-2xl"
+      data-parallax-img
+      data-speed="0.03"
+      loading="eager"
+      decoding="async"
+    />
+
+    <div class="absolute inset-0" data-hero-parallax>
+      <div
+        class="absolute inset-0 bg-[radial-gradient(closest-side_at_20%_0%,rgba(99,102,241,0.42),transparent_60%),radial-gradient(closest-side_at_80%_20%,rgba(34,211,238,0.28),transparent_55%),radial-gradient(closest-side_at_50%_100%,rgba(16,185,129,0.16),transparent_60%)] opacity-70"
+        data-parallax-layer
+        data-speed="0.18"
+        style="transform: translate3d(0,0,0);"
+      ></div>
+
+      <div
+        class="absolute -top-32 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-indigo-500/20 via-cyan-400/10 to-emerald-500/10 blur-3xl"
+        data-parallax-layer
+        data-speed="0.28"
+        style="transform: translate3d(0,0,0);"
+      ></div>
+    </div>
+  </div>
+
+  <div class="relative max-w-6xl mx-auto px-6 py-20">
+    <Reveal>
+      <h1 class="text-6xl sm:text-7xl md:text-8xl font-extrabold leading-[1.02] tracking-tight max-w-5xl mx-auto text-center">
+        AI Content That Actually Drives Revenue
+      </h1>
+
+      <p class="mt-6 text-lg sm:text-xl md:text-2xl text-white/70 max-w-2xl mx-auto text-center">
+        We help D2C brands and founders scale with high-performing AI-powered content.
+      </p>
+
+      <div class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4">
+        <a href="/contact" class="inline-flex bg-white text-black px-8 py-4 rounded-xl font-semibold hover:bg-white/90 transition shadow-sm shadow-white/10">
+          Book a Call
+        </a>
+
+        <a href="/work" class="inline-flex border border-white/20 px-8 py-4 rounded-xl font-semibold hover:bg-white/5 transition hover:border-white/30 text-white">
+          View Work
+        </a>
+      </div>
+    </Reveal>
+  </div>
+</section>
+
+<style>
+  @keyframes heroAmbientDrift {
+    0% {
+      transform: translate3d(-2%, -1%, 0);
+    }
+    50% {
+      transform: translate3d(2%, 1%, 0);
+    }
+    100% {
+      transform: translate3d(-2%, -1%, 0);
+    }
+  }
+
+  [data-ambient-gradient] {
+    background: radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.35), transparent 60%),
+      radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.25), transparent 55%),
+      radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.18), transparent 60%);
+    filter: blur(30px);
+    opacity: 0.65;
+    animation: heroAmbientDrift 18s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-ambient-gradient] {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    if (prefersReducedMotion) return;
+
+    const hero = document.querySelector('[data-hero-parallax]');
+    if (!hero) return;
+
+    const layers = hero.querySelectorAll('[data-parallax-layer]');
+    if (!layers.length) return;
+
+    let rafId = null;
+    const update = () => {
+      const scrollTop = window.scrollY || 0;
+      layers.forEach((layer) => {
+        const speedAttr = layer.getAttribute('data-speed');
+        const speed = Number(speedAttr ?? 0.2);
+        const y = scrollTop * speed;
+        layer.style.transform = `translate3d(0, ${y}px, 0)`;
+      });
+      rafId = null;
+    };
+
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  })();
+</script>

@@ -1,0 +1,192 @@
+---
+import Reveal from './Reveal.astro';
+
+const workItems = [
+  {
+    label: 'Short Video Ads',
+    kind: 'Video',
+    type: 'video',
+    href: '/case-studies/d2c-launch',
+    poster: '/images/work-1.svg',
+    image: '/images/work-1.svg',
+    src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+  },
+  {
+    label: 'Product Photos',
+    kind: 'Image',
+    type: 'image',
+    href: '/case-studies/product-growth',
+    poster: '/images/work-2.svg',
+    image: '/images/work-2.svg',
+  },
+  {
+    label: 'UGC Scripts',
+    kind: 'Video',
+    type: 'video',
+    href: '/case-studies/ugc-system',
+    poster: '/images/work-3.svg',
+    image: '/images/work-3.svg',
+    src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+  },
+  {
+    label: 'Pitch Decks',
+    kind: 'Deck',
+    type: 'image',
+    href: '/services/pitch-deck-design',
+    poster: '/images/work-4.svg',
+    image: '/images/work-4.svg',
+  },
+  {
+    label: 'Thumbnail Packs',
+    kind: 'Image',
+    type: 'image',
+    href: '/services/youtube-thumbnail-design',
+    poster: '/images/work-5.svg',
+    image: '/images/work-5.svg',
+  },
+  {
+    label: 'Landing Page Assets',
+    kind: 'Image',
+    type: 'image',
+    href: '/case-studies/d2c-launch',
+    poster: '/images/work-6.svg',
+    image: '/images/work-6.svg',
+  },
+  {
+    label: 'Content Cutdowns',
+    kind: 'Video',
+    type: 'video',
+    href: '/services/content-repurposing',
+    poster: '/images/work-7.svg',
+    image: '/images/work-7.svg',
+    src: 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+  },
+  {
+    label: 'Brand Creative System',
+    kind: 'Design',
+    type: 'image',
+    href: '/work',
+    poster: '/images/work-8.svg',
+    image: '/images/work-8.svg',
+  },
+];
+---
+
+<section id="work" class="py-16 px-6 bg-white text-black">
+  <div class="max-w-6xl mx-auto">
+    <Reveal class="text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+        Work That Turns Attention Into Revenue
+      </h2>
+      <p class="mt-3 text-base sm:text-lg text-black/60 max-w-2xl mx-auto">
+        A quick reel of our most requested deliverables. Hover to preview.
+      </p>
+    </Reveal>
+
+    <div class="mt-10">
+      <div class="relative overflow-hidden rounded-3xl border border-black/10 bg-gradient-to-b from-black/[0.02] to-white">
+        <div class="work-marquee">
+          <div class="work-strip">
+              {[...workItems, ...workItems].map((item) => (
+                <a
+                  href={item.href}
+                  class="work-card group"
+                  data-work-item
+                  aria-label={`${item.label} work preview`}
+                >
+                  <div
+                    class="relative overflow-hidden rounded-2xl bg-white border border-black/10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:shadow-xl group-hover:shadow-black/10"
+                  >
+                    <div class="relative aspect-[4/5]">
+                      <div class="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.05]">
+                        {item.type === 'video' ? (
+                          <video
+                            class="w-full h-full object-cover rounded-2xl"
+                            autoPlay
+                            muted
+                            loop
+                            playsinline
+                            preload="none"
+                            poster={item.poster}
+                          >
+                            <source src={item.src} type="video/mp4" />
+                          </video>
+                        ) : (
+                          <img
+                            src={item.image}
+                            alt=""
+                            aria-hidden="true"
+                            class="w-full h-full object-cover rounded-2xl"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        )}
+                      </div>
+
+                      <!-- Dark overlay + title (premium hover) -->
+                      <div
+                        class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        aria-hidden="true"
+                      />
+
+                      <div
+                        class="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0"
+                      >
+                        <p class="text-sm font-semibold text-white">{item.label}</p>
+                        <p class="mt-1 text-xs text-white/70">{item.kind}</p>
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .work-marquee {
+      --duration: 26s;
+      padding: 22px 18px;
+    }
+
+    .work-strip {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      animation: workScroll var(--duration) linear infinite;
+    }
+
+    .work-marquee:hover .work-strip {
+      animation-play-state: paused;
+    }
+
+    .work-card {
+      width: 270px;
+      flex: 0 0 auto;
+    }
+
+    @keyframes workScroll {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work-strip {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .work-card {
+        width: 220px;
+      }
+    }
+  </style>
+</section>
+
